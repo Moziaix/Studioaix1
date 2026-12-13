@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* Studioaix Branding v0.2: Farben und Schriften als Tailwind-Tokens */
+@theme {
+  --color-white: #ffffff;
+  --color-night: #0b1f4d; /* Text, dunkle Flächen */
+  --color-blue: #1a3dff; /* Primär, Buttons */
+  --color-yellow: #ffd400; /* Akzent auf Blau/Nachtblau */
+  --color-sun: #f5b800; /* Akzent-Punkte auf Weiß */
+  --color-muted: #5a6478; /* Labels, Meta */
+  --color-body: #2e3a55; /* Fließtext sekundär */
+  --color-ice: #e3e6ee; /* Linien */
+  --color-mist: #eef1fa; /* helle Flächen */
+  --color-night-soft: #b8c2e0; /* Text auf Nachtblau */
+
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-lg leading-[1.6] text-night antialiased;
+  }
+  a {
+    @apply transition-colors hover:text-blue;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-blue;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-[1200px] px-6;
+}
+
+@utility label {
+  @apply font-mono text-[13px] tracking-[0.02em] text-muted;
+}

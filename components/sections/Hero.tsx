@@ -1,0 +1,23 @@
+import Link from "next/link";
+import { Button } from "../Button";
+
+export function Hero() {
+  return (
+    <section id="top" className="container-page pb-32 pt-24 md:pt-40">
+      <p className="label mb-6">01 / Studio für Websites, Design &amp; KI</p>
+      <h1 className="max-w-[14ch] text-[clamp(48px,7vw,96px)] font-semibold leading-[1.02] tracking-[-0.03em]">
+        Einfach gestaltet. Klug gebaut<span className="text-sun">.</span>
+      </h1>
+      <p className="mt-8 max-w-[40ch] text-xl text-body">
+        Wir bauen klare, schnelle Websites für kleine Unternehmen. Schön, auffindbar und ohne
+        Schnickschnack.
+      </p>
+      <div className="mt-12 flex flex-wrap items-center gap-6">
+        <Button href="/#kontakt">Erstgespräch anfragen</Button>
+        <Link href="/#projekte" className="text-base underline underline-offset-4">
+          Projekte ansehen
+        </Link>
+      </div>
+    </section>
+  );
+}
