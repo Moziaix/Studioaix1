@@ -1,6 +1,6 @@
-import { Hero } from "@/components/sections/Hero";
+import { ContactHeading, Hero } from "@/components/sections/Hero";
+import { ZoomScene } from "@/components/ZoomScene";
 import { Contact } from "@/components/sections/Contact";
-import { DotField } from "@/components/sections/DotField";
 import { site } from "@/lib/site";
 
 // Strukturierte Daten für Google
@@ -22,8 +22,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Hero />
-      <DotField />
+      <ZoomScene start={<Hero />} end={<ContactHeading />} />
       <Contact />
     </>
   );
