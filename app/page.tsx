@@ -4,7 +4,7 @@ import { Projects } from "@/components/sections/Projects";
 import { Process } from "@/components/sections/Process";
 import { Journal } from "@/components/sections/Journal";
 import { Contact } from "@/components/sections/Contact";
-import { site } from "@/lib/site";
+import { features, site } from "@/lib/site";
 
 // Strukturierte Daten für Google (Organisation / Dienstleister)
 const jsonLd = {
@@ -28,7 +28,7 @@ export default function Home() {
       />
       <Hero />
       <Services />
-      <Projects />
+      {features.projects && <Projects />}
       <Process />
       <Journal />
       <Contact />
