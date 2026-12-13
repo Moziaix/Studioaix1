@@ -16,12 +16,54 @@
   --font-logo: var(--font-instrument), system-ui, sans-serif; /* Wortmarke "aix." */
 }
 
+/* Farbwelten des Startbereichs: wechseln mit dem Wort unter „aix.“ (components/WordSwitch.tsx).
+   Ab der Mitte der Kamerafahrt (data-hero-end) ist die Seite wieder weißes Papier. */
+:root {
+  --bg: var(--color-paper);
+  --fg: var(--color-ink);
+  --muted: var(--color-pencil);
+  --dot: var(--color-sun);
+}
+html[data-hero-theme="blue"] {
+  --bg: var(--color-blue);
+  --fg: #ffffff;
+  --muted: #d3dcff;
+  --dot: var(--color-yellow);
+}
+html[data-hero-theme="ink"] {
+  --bg: var(--color-ink);
+  --fg: #ffffff;
+  --muted: #a3a3a3;
+  --dot: var(--color-yellow);
+}
+html[data-hero-theme="ice"] {
+  --bg: #e3e6ee;
+  --fg: #0b1f4d;
+  --muted: #5a6478;
+  --dot: var(--color-sun);
+}
+html[data-hero-end] {
+  --bg: var(--color-paper);
+  --fg: var(--color-ink);
+  --muted: var(--color-pencil);
+  --dot: var(--color-sun);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-paper font-sans text-base leading-[1.7] text-ink antialiased;
+    @apply font-sans text-base leading-[1.7] antialiased;
+    background-color: var(--bg);
+    color: var(--fg);
+    transition:
+      background-color 0.45s ease,
+      color 0.45s ease;
+  }
+  /* während der Kamerafahrt Farben sofort umstellen, damit das Punktebild die echten Farben bekommt */
+  html[data-hero-moving] body {
+    transition: none;
   }
   a {
     @apply transition-colors;
@@ -58,6 +100,9 @@
   }
   html {
     scroll-behavior: auto;
+  }
+  body {
+    transition: none;
   }
 }
 

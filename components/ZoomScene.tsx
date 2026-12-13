@@ -75,6 +75,7 @@ export function ZoomScene({ start, end }: ZoomSceneProps) {
       let dot: DOMRect | null = null;
       let dotColor = [0, 0, 0];
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (node.parentElement!.closest(".sr-only")) continue; // nur für Screenreader, unsichtbar
         const text = node.textContent ?? "";
         const style = getComputedStyle(node.parentElement!);
         sctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
@@ -143,13 +144,28 @@ export function ZoomScene({ start, end }: ZoomSceneProps) {
       out.style.visibility = which === -1 ? "visible" : "hidden";
     };
 
+    const html = document.documentElement;
+    const toggle = (key: "heroMoving" | "heroEnd", on: boolean) => {
+      if (on && html.dataset[key] === undefined) html.dataset[key] = "";
+      if (!on && html.dataset[key] !== undefined) delete html.dataset[key];
+    };
+    // neues Wort / neue Farbe oben → Quellbild beim nächsten Zoom neu erfassen
+    const onHeroChange = () => {
+      if (html.dataset.heroMoving === undefined) sources[0].painted = false;
+    };
+    window.addEventListener("hero:change", onHeroChange);
+
     const draw = (now: number) => {
       frame = 0;
       const rect = sceneEl.getBoundingClientRect();
       const travel = rect.height - window.innerHeight;
       const target = Math.min(1, Math.max(0, -rect.top / Math.max(travel, 1)));
 
-      if (reduce) return show(target < 0.5 ? 0 : 1);
+      if (reduce) {
+        toggle("heroMoving", target > 0.004);
+        toggle("heroEnd", target >= 0.5);
+        return show(target < 0.5 ? 0 : 1);
+      }
 
       // weiches Nachgleiten (zeitbasiert, gleich schnell bei 60 und 120 Hz)
       const dt = Math.min(64, lastTime ? now - lastTime : 16);
@@ -161,6 +177,9 @@ export function ZoomScene({ start, end }: ZoomSceneProps) {
       if (smooth === target) lastTime = 0;
 
       const t = smooth;
+      // Seite meldet: Kamerafahrt läuft (Wortwechsel pausiert) / zweite Hälfte (wieder weiß)
+      toggle("heroMoving", target > 0.004 || t > 0.004);
+      toggle("heroEnd", t >= 0.5);
       if (Math.abs(t - lastT) < 0.0002) return;
       lastT = t;
 
@@ -257,6 +276,9 @@ export function ZoomScene({ start, end }: ZoomSceneProps) {
       cancelled = true;
       clearTimeout(idle);
       io.disconnect();
+      window.removeEventListener("hero:change", onHeroChange);
+      toggle("heroMoving", false);
+      toggle("heroEnd", false);
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", resize);

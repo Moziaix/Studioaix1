@@ -53,7 +53,7 @@ export function SecretDot() {
           fired.current = false;
         }
       }}
-      className="-mx-2 -my-3 inline-block select-none px-2 py-3 text-sun [-webkit-touch-callout:none]"
+      className="-mx-2 -my-3 inline-block select-none px-2 py-3 text-[var(--dot)] [-webkit-touch-callout:none]"
     >
       <span
         className="inline-block origin-bottom-left transition-transform ease-out"
