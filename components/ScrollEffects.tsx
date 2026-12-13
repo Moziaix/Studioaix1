@@ -7,7 +7,7 @@ type ScrollOptions = NonNullable<Parameters<typeof scroll>[1]>;
 
 /**
  * Scrollgebundene Effekte mit motion (animate + scroll):
- * - [data-scroll-progress]: dünner gelber Fortschrittsbalken oben
+ * - [data-scroll-progress]: dünner schwarzer Fortschrittsbalken oben
  * - [data-hero-text]: Hero-Text blendet beim Runterscrollen aus
  * Bei "Bewegung reduzieren" passiert nichts.
  */
@@ -39,7 +39,7 @@ export function ScrollEffects() {
     <div
       aria-hidden="true"
       data-scroll-progress
-      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] origin-left scale-x-0 bg-yellow motion-reduce:hidden"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] origin-left scale-x-0 bg-ink motion-reduce:hidden"
     />
   );
 }

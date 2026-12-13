@@ -7,7 +7,7 @@ import { sendContact, type ContactState } from "@/app/actions/contact";
 const initial: ContactState = { status: "idle" };
 
 const field =
-  "w-full border border-white/30 bg-transparent px-4 py-3 text-base text-white placeholder:text-night-soft/70 focus:border-yellow focus:outline-none";
+  "w-full border border-rule bg-transparent px-4 py-3 text-base text-ink placeholder:text-pencil/70 focus:border-ink focus:outline-none";
 
 type ContactFormProps = {
   /** "analyse" fragt zusätzlich nach der Website-Adresse und markiert die Anfrage als Website-Analyse */
@@ -29,18 +29,18 @@ export function ContactForm({ topic = "kontakt" }: ContactFormProps) {
     <form action={action} className="grid max-w-[640px] gap-6">
       <div className="grid gap-6 sm:grid-cols-2">
         <label className="grid gap-2">
-          <span className="font-mono text-[13px] text-night-soft">Name</span>
+          <span className="font-mono text-[13px] text-pencil">Name</span>
           <input name="name" defaultValue={state.values?.name} required autoComplete="name" className={field} />
         </label>
         <label className="grid gap-2">
-          <span className="font-mono text-[13px] text-night-soft">E-Mail</span>
+          <span className="font-mono text-[13px] text-pencil">E-Mail</span>
           <input name="email" type="email" defaultValue={state.values?.email} required autoComplete="email" className={field} />
         </label>
       </div>
       <input type="hidden" name="topic" value={topic} />
       {topic === "analyse" && (
         <label className="grid gap-2">
-          <span className="font-mono text-[13px] text-night-soft">Deine Website</span>
+          <span className="font-mono text-[13px] text-pencil">Deine Website</span>
           <input
             name="url"
             type="url"
@@ -52,7 +52,7 @@ export function ContactForm({ topic = "kontakt" }: ContactFormProps) {
         </label>
       )}
       <label className="grid gap-2">
-        <span className="font-mono text-[13px] text-night-soft">
+        <span className="font-mono text-[13px] text-pencil">
           {topic === "analyse" ? "Was soll ich mir anschauen?" : "Nachricht"}
         </span>
         <textarea name="message" defaultValue={state.values?.message} required rows={5} minLength={5} className={field} />
@@ -63,12 +63,12 @@ export function ContactForm({ topic = "kontakt" }: ContactFormProps) {
         <input name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <label className="flex items-start gap-3 text-sm text-night-soft">
-        <input name="privacy" type="checkbox" required className="mt-1 size-4 accent-yellow" />
+      <label className="flex items-start gap-3 text-sm text-pencil">
+        <input name="privacy" type="checkbox" required className="mt-1 size-4 accent-ink" />
         <span>
           Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verarbeitet
           werden. Mehr in der{" "}
-          <Link href="/datenschutz" className="text-white underline underline-offset-4 hover:text-yellow">
+          <Link href="/datenschutz" className="text-ink underline underline-offset-4">
             Datenschutzerklärung
           </Link>
           .
@@ -76,7 +76,7 @@ export function ContactForm({ topic = "kontakt" }: ContactFormProps) {
       </label>
 
       {state.status === "error" && (
-        <p role="alert" className="text-base text-yellow">
+        <p role="alert" className="text-base text-ink marker">
           {state.message}
         </p>
       )}
@@ -85,7 +85,7 @@ export function ContactForm({ topic = "kontakt" }: ContactFormProps) {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex min-h-[52px] cursor-pointer items-center bg-yellow px-7 text-base font-semibold text-night hover:bg-white disabled:opacity-60"
+          className="inline-flex min-h-[52px] cursor-pointer items-center bg-ink px-6 text-sm font-medium text-paper hover:bg-pencil disabled:opacity-60"
         >
           {pending ? "Wird gesendet …" : topic === "analyse" ? "Analyse anfragen" : "Nachricht senden"}
         </button>

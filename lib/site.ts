@@ -3,9 +3,9 @@
 export const site = {
   name: "Studioaix",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://studioaix.at",
-  title: "Studioaix · Websites für kleine Unternehmen",
+  title: "Studioaix · Studio von Moritz Aigner",
   description:
-    "Studioaix baut klare, schnelle Websites für kleine Unternehmen. Design, SEO und KI aus einer Hand. Einfach gestaltet. Klug gebaut.",
+    "Studioaix ist das Studio von Moritz Aigner. Ein Ort für Ideen und Projekte, der nach und nach wächst.",
   email: "aigner.moritz@gmx.at",
   locale: "de_AT",
 };
@@ -29,17 +29,13 @@ export const legal = {
 // Später auf das eigene Analyse-System umstellen (z. B. "https://analyse.studioaix.at").
 export const analyzeHref = "/analyse";
 
-// Bereiche ein- oder ausblenden. Projekte auf true setzen, sobald es welche gibt.
+// Bereiche ein- oder ausblenden.
 export const features = {
-  projects: false,
   /** Menüleiste im Header; vorerst aus, bis die Menüpunkte feststehen */
   nav: false,
 };
 
-export const nav = [
-  { label: "Leistungen", href: "/#leistungen" },
-  ...(features.projects ? [{ label: "Projekte", href: "/#projekte" }] : []),
-  { label: "Journal", href: "/#journal" },
-  { label: "Über", href: "/#ueber" },
+// Menüpunkte. Für eine neue Unterseite hier einen Eintrag ergänzen und features.nav auf true setzen.
+export const nav: { label: string; href: string }[] = [
   { label: "Kontakt", href: "/#kontakt" },
 ];
