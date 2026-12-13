@@ -32,6 +32,8 @@ export const analyzeHref = "/analyse";
 // Bereiche ein- oder ausblenden. Projekte auf true setzen, sobald es welche gibt.
 export const features = {
   projects: false,
+  /** Menüleiste im Header; vorerst aus, bis die Menüpunkte feststehen */
+  nav: false,
 };
 
 export const nav = [
