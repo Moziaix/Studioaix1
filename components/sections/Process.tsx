@@ -5,7 +5,7 @@ export function Process() {
   return (
     <Section id="ueber">
       <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
-        <p className="label">03 / Arbeitsweise</p>
+        <h2 className="text-[40px] font-semibold leading-[1.1] tracking-[-0.02em]">Arbeitsweise</h2>
         <div>
           <p className="max-w-[26ch] text-[32px] font-semibold leading-[1.3] tracking-[-0.01em]">
             Weniger, aber besser. Wir lassen weg, was nicht wirkt, und bauen nur, was dich
