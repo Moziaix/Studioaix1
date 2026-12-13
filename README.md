@@ -74,3 +74,9 @@ Vercel erkennt Next.js automatisch, es ist keine eigene Konfiguration nötig.
 ### Scroll-Effekte
 
 `components/ScrollEffects.tsx` nutzt `animate` und `scroll` aus `motion`: gelber Fortschrittsbalken oben und Ausblenden des Hero-Texts beim Scrollen. Die Elemente werden über `data-scroll-progress`, `data-hero` und `data-hero-text` gefunden. Bei „Bewegung reduzieren“ ist alles aus.
+
+### Neue Unterseite anlegen (Notizbuch-Look)
+
+1. Ordner `app/_vorlage/` kopieren, z. B. nach `app/mein-projekt/` (ohne `_`, sonst ist es keine Route).
+2. Titel, Notiz und Text in `page.tsx` ersetzen. Fotos nach `public/bilder/` legen; die Klasse `photo` gibt den weißen Rand mit Bildunterschrift.
+3. Optional in `lib/site.ts` unter `nav` verlinken und `features.nav` auf `true` setzen.

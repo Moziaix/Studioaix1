@@ -1,20 +1,17 @@
 @import "tailwindcss";
 
-/* Studioaix Branding v0.2: Farben und Schriften als Tailwind-Tokens */
+/* Studioaix v0.4: Notizbuch-Look. Weißes Papier, schwarze Tinte, Gelb nur als kleiner Akzent */
 @theme {
-  --color-white: #ffffff;
-  --color-night: #0b1f4d; /* Text, dunkle Flächen */
-  --color-blue: #1a3dff; /* Primär, Buttons */
-  --color-yellow: #ffd400; /* Akzent auf Blau/Nachtblau */
-  --color-sun: #f5b800; /* Akzent-Punkte auf Weiß */
-  --color-muted: #d3dcff; /* Labels, Meta auf Blau (4,9:1) */
-  --color-body: #e6ebff; /* Fließtext sekundär auf Blau (5,6:1) */
-  --color-ice: #5e77ff; /* Linien auf Blau */
-  --color-mist: #eef1fa; /* helle Flächen */
-  --color-night-soft: #d3dcff; /* heller Text auf Blau */
+  --color-paper: #ffffff; /* Hintergrund */
+  --color-ink: #111111; /* Text */
+  --color-pencil: #6b6b6b; /* Nebentext, Notizen (5,3:1 auf Weiß) */
+  --color-rule: #e4e4e4; /* feine Linien, Rahmen */
+  --color-sun: #f5b800; /* gelber Punkt im Logo auf Weiß */
+  --color-yellow: #ffd400; /* Markierung */
+  --color-blue: #1a3dff; /* Markenblau, nur noch als Akzent */
 
   --font-sans: var(--font-plex), ui-monospace, monospace; /* Fließtext */
-  --font-mono: var(--font-plex), ui-monospace, monospace; /* Labels */
+  --font-mono: var(--font-plex), ui-monospace, monospace; /* Notizen */
   --font-heading: var(--font-archivo), "Helvetica Neue", Arial, sans-serif; /* Überschriften */
   --font-logo: var(--font-instrument), system-ui, sans-serif; /* Wortmarke "aix." */
 }
@@ -24,10 +21,10 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-blue font-sans text-base leading-[1.7] text-white antialiased;
+    @apply bg-paper font-sans text-base leading-[1.7] text-ink antialiased;
   }
   a {
-    @apply transition-colors hover:text-yellow;
+    @apply transition-colors;
   }
   h1,
   h2,
@@ -36,7 +33,7 @@
     letter-spacing: -0.01em !important;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-4 outline-yellow;
+    @apply outline-2 outline-offset-4 outline-ink;
   }
 }
 
@@ -44,8 +41,13 @@
   @apply mx-auto w-full max-w-[1200px] px-6;
 }
 
+/* Unterstreichung wie mit dem Textmarker */
+@utility marker {
+  background: linear-gradient(transparent 62%, var(--color-yellow) 62%, var(--color-yellow) 92%, transparent 92%);
+}
+
 @utility label {
-  @apply font-mono text-[13px] tracking-[0.02em] text-muted;
+  @apply font-mono text-[13px] tracking-[0.02em] text-pencil;
 }
 
 /* "Bewegung reduzieren": Einblend-Animationen abschalten, Inhalt sofort zeigen */
@@ -56,5 +58,16 @@
   }
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Foto wie ein Abzug: weißer Rand, feiner Rahmen, Notiz darunter */
+@utility photo {
+  @apply border border-rule bg-paper p-3 md:p-5;
+  & img {
+    @apply h-auto w-full;
+  }
+  & figcaption {
+    @apply pt-3 font-mono text-[13px] text-pencil;
   }
 }

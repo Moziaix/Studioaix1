@@ -1,22 +1,17 @@
 import { Hero } from "@/components/sections/Hero";
-import { Services } from "@/components/sections/Services";
-import { Projects } from "@/components/sections/Projects";
-import { Process } from "@/components/sections/Process";
-import { Journal } from "@/components/sections/Journal";
 import { Contact } from "@/components/sections/Contact";
-import { features, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
-// Strukturierte Daten für Google (Organisation / Dienstleister)
+// Strukturierte Daten für Google
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": "Organization",
   name: site.name,
   url: site.url,
   description: site.description,
   email: site.email,
-  logo: `${site.url}/logo/aix-avatar-blau.svg`,
-  areaServed: ["AT", "DE"],
-  knowsAbout: ["Webdesign", "Branding", "SEO", "KI-Workflows"],
+  logo: `${site.url}/logo/aix-avatar-hell.svg`,
+  founder: { "@type": "Person", name: "Moritz Aigner" },
 };
 
 export default function Home() {
@@ -27,10 +22,6 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Hero />
-      <Services />
-      {features.projects && <Projects />}
-      <Process />
-      <Journal />
       <Contact />
     </>
   );

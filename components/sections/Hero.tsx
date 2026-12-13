@@ -1,46 +1,30 @@
-import Link from "next/link";
-import { Button } from "../Button";
 import { Reveal } from "../Reveal";
-import { analyzeHref, features } from "@/lib/site";
 
 export function Hero() {
   return (
-    <section
-      id="top"
-      data-hero
-      className="flex min-h-[75svh] items-start"
-    >
-      <div data-hero-text className="container-page pb-32 pt-24 md:pt-32">
+    <section id="top" data-hero className="pb-24 pt-10 md:pb-40 md:pt-16">
+      <div data-hero-text className="container-page">
         <Reveal trigger="load">
-          <h1 className="text-[clamp(48px,7vw,96px)] font-semibold leading-[1.02] tracking-[-0.03em]">
-            Einfach gestaltet.
-            <br />
-            Klug gebaut<span className="text-yellow">.</span>
-          </h1>
+          <p className="label">Studioaix · Studio von Moritz Aigner</p>
         </Reveal>
-        <Reveal trigger="load" delay={0.15}>
-          <p className="mt-8 max-w-[40ch] text-xl text-body">
-            Wir bauen klare, schnelle Websites für kleine Unternehmen. Schön,
-            auffindbar und ohne Schnickschnack.
+
+        <Reveal trigger="load" delay={0.1}>
+          <p
+            aria-hidden="true"
+            className="-ml-[0.06em] mt-6 font-logo text-[clamp(140px,46vw,660px)] font-bold leading-[0.8] tracking-[-0.05em]"
+          >
+            aix<span className="text-sun">.</span>
           </p>
         </Reveal>
-        <Reveal
-          trigger="load"
-          delay={0.3}
-          className="mt-12 flex flex-wrap items-center gap-6"
-        >
-          <Button href="/#kontakt">Erstgespräch anfragen</Button>
-          <Button href={analyzeHref} variant="outline">
-            Meine Website analysieren
-          </Button>
-          {features.projects && (
-            <Link
-              href="/#projekte"
-              className="text-base underline underline-offset-4"
-            >
-              Projekte ansehen
-            </Link>
-          )}
+
+        <Reveal trigger="load" delay={0.25} className="mt-16 max-w-[34ch] md:ml-[45%] md:mt-24">
+          <h1 className="font-sans text-xl leading-[1.6] tracking-normal md:text-[22px]">
+            Ein Ort für Ideen und Projekte. Manche werden Bilder, manche bewegen sich, manche kann
+            man anklicken.
+          </h1>
+          <p className="mt-8 text-pencil">
+            Die Seite ist gerade im Aufbau und wächst nach und nach.
+          </p>
         </Reveal>
       </div>
     </section>

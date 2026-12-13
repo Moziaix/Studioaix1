@@ -4,22 +4,18 @@ import type { ReactNode } from "react";
 type ButtonProps = {
   href: string;
   children: ReactNode;
-  /** "primary" = Gelb mit nachtblauer Schrift, "outline" = weißer Rahmen, "accent" = wie primary */
-  variant?: "primary" | "outline" | "accent";
+  /** "primary" = schwarz gefüllt, "outline" = schwarzer Rahmen */
+  variant?: "primary" | "outline";
 };
 
 export function Button({ href, children, variant = "primary" }: ButtonProps) {
   const styles = {
-    primary: "bg-yellow text-night hover:bg-white hover:text-night",
-    outline: "border border-white text-white hover:border-yellow hover:text-yellow",
-    accent: "bg-yellow text-night hover:bg-white hover:text-night",
+    primary: "bg-ink text-paper hover:bg-pencil",
+    outline: "border border-ink text-ink hover:bg-ink hover:text-paper",
   }[variant];
 
   return (
-    <Link
-      href={href}
-      className={`inline-flex min-h-[52px] items-center px-7 text-base font-semibold ${styles}`}
-    >
+    <Link href={href} className={`inline-flex min-h-[48px] items-center px-6 text-sm font-medium ${styles}`}>
       {children}
     </Link>
   );
