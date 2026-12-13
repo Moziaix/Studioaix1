@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Archivo_Narrow, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { site } from "@/lib/site";
@@ -11,10 +11,18 @@ const instrument = Instrument_Sans({
   variable: "--font-instrument",
 });
 
-const jetbrains = JetBrains_Mono({
+// Überschriften: schmale Grotesk (freie Alternative zu Helvetica Neue Condensed)
+const archivoNarrow = Archivo_Narrow({
   subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-jetbrains",
+  weight: ["500", "600", "700"],
+  variable: "--font-archivo",
+});
+
+// Fließtext: Monospace in Schreibmaschinen-Optik
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex",
 });
 
 export const metadata: Metadata = {
@@ -46,7 +54,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de" className={`${instrument.variable} ${jetbrains.variable}`}>
+    <html lang="de" className={`${instrument.variable} ${archivoNarrow.variable} ${plexMono.variable}`}>
       <body>
         <Header />
         <main>{children}</main>

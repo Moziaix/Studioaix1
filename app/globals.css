@@ -13,8 +13,10 @@
   --color-mist: #eef1fa; /* helle Flächen */
   --color-night-soft: #b8c2e0; /* Text auf Nachtblau */
 
-  --font-sans: var(--font-instrument), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-sans: var(--font-plex), ui-monospace, monospace; /* Fließtext */
+  --font-mono: var(--font-plex), ui-monospace, monospace; /* Labels */
+  --font-heading: var(--font-archivo), "Helvetica Neue", Arial, sans-serif; /* Überschriften */
+  --font-logo: var(--font-instrument), system-ui, sans-serif; /* Wortmarke "aix." */
 }
 
 @layer base {
@@ -22,10 +24,16 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-white font-sans text-lg leading-[1.6] text-night antialiased;
+    @apply bg-white font-sans text-base leading-[1.7] text-night antialiased;
   }
   a {
     @apply transition-colors hover:text-blue;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: -0.01em !important;
   }
   :focus-visible {
     @apply outline-2 outline-offset-4 outline-blue;

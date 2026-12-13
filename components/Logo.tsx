@@ -15,7 +15,7 @@ export function Logo({ variant = "light", className = "" }: LogoProps) {
     <Link
       href="/"
       aria-label="Studioaix – zur Startseite"
-      className={`font-bold leading-none tracking-[-0.03em] ${text} hover:text-inherit ${className}`}
+      className={`font-logo font-bold leading-none tracking-[-0.03em] ${text} hover:text-inherit ${className}`}
     >
       aix<span className={dot}>.</span>
     </Link>
