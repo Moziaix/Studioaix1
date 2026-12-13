@@ -8,7 +8,7 @@ type ScrollOptions = NonNullable<Parameters<typeof scroll>[1]>;
 /**
  * Scrollgebundene Effekte mit motion (animate + scroll):
  * - [data-scroll-progress]: dünner schwarzer Fortschrittsbalken oben
- * - [data-hero-text]: Hero-Text blendet beim Runterscrollen aus
+ * - [data-hero-text]: Hero-Text gleitet beim Runterscrollen leicht nach oben (Auflösen in Punkte: Halftone.tsx)
  * Bei "Bewegung reduzieren" passiert nichts.
  */
 export function ScrollEffects() {
@@ -29,7 +29,7 @@ export function ScrollEffects() {
     };
 
     if (hero && text) {
-      stops.push(scroll(animate(text, { opacity: [1, 0], y: [0, -80] }, linear), heroScroll));
+      stops.push(scroll(animate(text, { y: [0, -60] }, linear), heroScroll));
     }
 
     return () => stops.forEach((stop) => stop());
