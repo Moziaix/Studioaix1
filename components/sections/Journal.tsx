@@ -13,9 +13,9 @@ export function Journal() {
           </Link>
         }
       />
-      <ul className="border-t border-white">
+      <ul>
         {posts.map((post) => (
-          <li key={post.title} className="border-b border-ice">
+          <li key={post.title}>
             <Link
               href={post.href}
               className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-6"

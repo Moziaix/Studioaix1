@@ -18,6 +18,8 @@ export function Hero() {
         className="-z-20 object-cover object-[50%_62%]"
       />
       {/* Verlauf nach oben, damit die Überschrift gut lesbar bleibt */}
+      {/* Weicher Übergang am unteren Rand in den nächsten Abschnitt */}
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-t from-blue to-transparent" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-blue via-blue/50 to-transparent md:bg-gradient-to-r md:from-blue/95 md:via-blue/40" />
 
       <div className="container-page pb-32 pt-24 md:pt-32">
