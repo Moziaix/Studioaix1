@@ -4,7 +4,7 @@ import { nav } from "@/lib/site";
 
 export function Header() {
   return (
-    <header className="border-b border-ice">
+    <header>
       <div className="container-page flex flex-wrap items-center justify-between gap-4 py-6">
         <Logo variant="dark" className="text-[32px]" />
         <nav aria-label="Hauptnavigation">

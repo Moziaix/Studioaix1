@@ -3,7 +3,7 @@ import { Logo } from "./Logo";
 
 export function Footer() {
   return (
-    <footer className="border-t border-ice text-night-soft">
+    <footer className="text-night-soft">
       <div className="container-page flex flex-wrap items-center justify-between gap-4 py-8 text-sm">
         <Logo variant="dark" className="text-2xl" />
         <span>© {new Date().getFullYear()} Studioaix</span>

@@ -13,7 +13,7 @@ type SectionProps = {
  */
 export function Section({ id, children, className = "" }: SectionProps) {
   return (
-    <section id={id} className={`scroll-mt-24 border-t border-ice ${className}`}>
+    <section id={id} className={`scroll-mt-24 ${className}`}>
       <div className="container-page py-24">{children}</div>
     </section>
   );
