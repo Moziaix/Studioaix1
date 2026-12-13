@@ -50,20 +50,16 @@ Der Button im Hero zeigt auf `analyzeHref` in `lib/site.ts` (derzeit `/analyse`,
 Formular für die Website-Adresse). Sobald das eigene Analyse-System fertig ist, nur diesen Wert
 ändern.
 
-## Animationen später (Framer Motion)
+## Animationen (Motion)
 
-Jeder Abschnitt nutzt `components/Section.tsx`. Dort lässt sich später zentral eine
-Einblendung ergänzen, zum Beispiel:
-
-```bash
-npm install motion
-```
+Animationen laufen über [Motion](https://motion.dev) (früher Framer Motion), zentral in
+`components/Reveal.tsx`: Inhalte blenden sanft von unten ein, im Hero direkt beim Laden,
+sonst beim Hineinscrollen. `components/Section.tsx` nutzt das für jeden Abschnitt automatisch.
+Ist „Bewegung reduzieren“ im System aktiv, erscheint alles sofort ohne Animation.
 
 ```tsx
-"use client";
-import { motion } from "motion/react";
-// <section> durch <motion.section initial={{ opacity: 0, y: 24 }}
-//   whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}> ersetzen
+<Reveal delay={0.2}>…</Reveal>          // beim Scrollen
+<Reveal trigger="load">…</Reveal>       // direkt beim Laden
 ```
 
 ## Deployment (Vercel)
