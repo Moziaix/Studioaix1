@@ -73,4 +73,4 @@ Vercel erkennt Next.js automatisch, es ist keine eigene Konfiguration nötig.
 
 ### Scroll-Effekte
 
-`components/ScrollEffects.tsx` nutzt `animate` und `scroll` aus `motion`: gelber Fortschrittsbalken oben, Parallax/Zoom auf dem Titelbild und Ausblenden des Hero-Texts beim Scrollen. Die Elemente werden über `data-scroll-progress`, `data-hero`, `data-hero-media` und `data-hero-text` gefunden. Bei „Bewegung reduzieren“ ist alles aus.
+`components/ScrollEffects.tsx` nutzt `animate` und `scroll` aus `motion`: gelber Fortschrittsbalken oben und Ausblenden des Hero-Texts beim Scrollen. Die Elemente werden über `data-scroll-progress`, `data-hero` und `data-hero-text` gefunden. Bei „Bewegung reduzieren“ ist alles aus.
