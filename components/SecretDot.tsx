@@ -15,7 +15,12 @@ export function SecretDot() {
   const fired = useRef(false);
   const [holding, setHolding] = useState(false);
 
-  const start = () => {
+  const start = (e: React.PointerEvent) => {
+    if (e.button !== 0) return;
+    // Verhindert, dass der Browser bei gedrückter Maus den Link "zieht" und das Halten abbricht
+    if (e.pointerType === "mouse") e.preventDefault();
+    // Kleine Wackler mit Maus oder Finger brechen das Halten nicht ab
+    e.currentTarget.setPointerCapture(e.pointerId);
     fired.current = false;
     setHolding(true);
     timer.current = setTimeout(() => {
@@ -39,6 +44,7 @@ export function SecretDot() {
       onPointerLeave={stop}
       onPointerCancel={stop}
       onContextMenu={(e) => e.preventDefault()}
+      onDragStart={(e) => e.preventDefault()}
       onClickCapture={(e) => {
         // Nach langem Drücken nicht zusätzlich zur Startseite springen
         if (fired.current) {

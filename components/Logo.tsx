@@ -6,6 +6,7 @@ export function Logo({ className = "" }: { className?: string }) {
   return (
     <Link
       href="/"
+      draggable={false}
       aria-label="Studioaix – zur Startseite"
       className={`font-logo font-bold leading-none tracking-[-0.03em] text-ink ${className}`}
     >
