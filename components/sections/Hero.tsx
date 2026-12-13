@@ -5,7 +5,6 @@ import { analyzeHref, features } from "@/lib/site";
 export function Hero() {
   return (
     <section id="top" className="container-page pb-32 pt-24 md:pt-40">
-      <p className="label mb-6">01 / Studio für Websites, Design &amp; KI</p>
       <h1 className="max-w-[14ch] text-[clamp(48px,7vw,96px)] font-semibold leading-[1.02] tracking-[-0.03em]">
         Einfach gestaltet. Klug gebaut<span className="text-sun">.</span>
       </h1>

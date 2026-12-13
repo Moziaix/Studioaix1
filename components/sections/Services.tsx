@@ -4,7 +4,7 @@ import { services } from "@/lib/content";
 export function Services() {
   return (
     <Section id="leistungen">
-      <SectionHead title="Leistungen" aside={<p className="label">02 / Was wir machen</p>} />
+      <SectionHead title="Leistungen" />
       <ul className="grid grid-cols-1 border-t border-night sm:grid-cols-2 lg:grid-cols-4">
         {services.map((service, i) => (
           <li key={service.title} className="border-b border-ice pb-8 pr-6 pt-6">
