@@ -6,7 +6,7 @@ export const site = {
   title: "Studioaix · Websites für kleine Unternehmen",
   description:
     "Studioaix baut klare, schnelle Websites für kleine Unternehmen. Design, SEO und KI aus einer Hand. Einfach gestaltet. Klug gebaut.",
-  email: "hallo@studioaix.de", // TODO: echte Adresse eintragen
+  email: "aigner.moritz@gmx.at",
   locale: "de_DE",
 };
 
