@@ -2,12 +2,12 @@
 
 export const site = {
   name: "Studioaix",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://studioaix.de",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://studioaix.at",
   title: "Studioaix · Websites für kleine Unternehmen",
   description:
     "Studioaix baut klare, schnelle Websites für kleine Unternehmen. Design, SEO und KI aus einer Hand. Einfach gestaltet. Klug gebaut.",
   email: "aigner.moritz@gmx.at",
-  locale: "de_DE",
+  locale: "de_AT",
 };
 
 export const nav = [

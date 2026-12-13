@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function Impressum() {
   return (
     <LegalPage title="Impressum">
-      <p>[Name, Anschrift und Kontaktdaten nach § 5 DDG folgen.]</p>
+      <p>[Name, Anschrift und Kontaktdaten nach § 5 ECG und § 25 MedienG folgen.]</p>
     </LegalPage>
   );
 }

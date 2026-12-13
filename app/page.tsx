@@ -15,7 +15,7 @@ const jsonLd = {
   description: site.description,
   email: site.email,
   logo: `${site.url}/logo/aix-avatar-blau.svg`,
-  areaServed: "DE",
+  areaServed: ["AT", "DE"],
   knowsAbout: ["Webdesign", "Branding", "SEO", "KI-Workflows"],
 };
 
