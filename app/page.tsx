@@ -1,4 +1,5 @@
-import { Hero } from "@/components/sections/Hero";
+import { ContactHeading, Hero } from "@/components/sections/Hero";
+import { ZoomScene } from "@/components/ZoomScene";
 import { Contact } from "@/components/sections/Contact";
 import { site } from "@/lib/site";
 
@@ -21,7 +22,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Hero />
+      <ZoomScene start={<Hero />} end={<ContactHeading />} />
       <Contact />
     </>
   );
