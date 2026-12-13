@@ -70,3 +70,7 @@ Vercel erkennt Next.js automatisch, es ist keine eigene Konfiguration nötig.
 2. Unter *Settings → Domains* `studioaix.at` und `www.studioaix.at` hinzufügen.
 3. Die DNS-Einträge, die Vercel anzeigt, beim Domain-Anbieter eintragen.
 4. Optional unter *Settings → Environment Variables* `NEXT_PUBLIC_SITE_URL` setzen (Standard ist bereits `https://studioaix.at`).
+
+### Scroll-Effekte
+
+`components/ScrollEffects.tsx` nutzt `animate` und `scroll` aus `motion`: gelber Fortschrittsbalken oben, Parallax/Zoom auf dem Titelbild und Ausblenden des Hero-Texts beim Scrollen. Die Elemente werden über `data-scroll-progress`, `data-hero`, `data-hero-media` und `data-hero-text` gefunden. Bei „Bewegung reduzieren“ ist alles aus.
