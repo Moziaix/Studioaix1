@@ -47,3 +47,14 @@
 @utility label {
   @apply font-mono text-[13px] tracking-[0.02em] text-muted;
 }
+
+/* "Bewegung reduzieren": Einblend-Animationen abschalten, Inhalt sofort zeigen */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Reveal } from "./Reveal";
 
 type SectionProps = {
   id?: string;
@@ -8,13 +9,12 @@ type SectionProps = {
 
 /**
  * Rahmen für jeden Abschnitt der Seite.
- * Später kann hier zentral eine Framer-Motion-Einblendung ergänzt werden
- * (z. B. <motion.section> mit whileInView), ohne die Abschnitte anzufassen.
+ * Der Inhalt blendet beim Hineinscrollen sanft ein (siehe Reveal.tsx).
  */
 export function Section({ id, children, className = "" }: SectionProps) {
   return (
     <section id={id} className={`scroll-mt-24 ${className}`}>
-      <div className="container-page py-24">{children}</div>
+      <Reveal className="container-page py-24">{children}</Reveal>
     </section>
   );
 }

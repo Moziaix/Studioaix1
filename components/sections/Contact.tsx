@@ -1,10 +1,11 @@
 import { ContactForm } from "../ContactForm";
 import { site } from "@/lib/site";
+import { Reveal } from "../Reveal";
 
 export function Contact() {
   return (
     <section id="kontakt" className="scroll-mt-24">
-      <div className="container-page grid gap-16 py-32 lg:grid-cols-2">
+      <Reveal className="container-page grid gap-16 py-32 lg:grid-cols-2">
         <div>
           <h2 className="max-w-[16ch] text-[clamp(40px,6vw,72px)] font-semibold leading-[1.05] tracking-[-0.03em]">
             Lass uns über deine Website reden<span className="text-yellow">.</span>
@@ -22,7 +23,7 @@ export function Contact() {
           </p>
         </div>
         <ContactForm />
-      </div>
+      </Reveal>
     </section>
   );
 }
