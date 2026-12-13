@@ -13,14 +13,14 @@ export function Journal() {
           </Link>
         }
       />
-      <ul className="border-t border-night">
+      <ul className="border-t border-white">
         {posts.map((post) => (
           <li key={post.title} className="border-b border-ice">
             <Link
               href={post.href}
               className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-6"
             >
-              <span className="text-[22px] font-semibold">{post.title}</span>
+              <span className="font-heading text-[24px] font-semibold">{post.title}</span>
               <span className="label">{post.tag}</span>
             </Link>
           </li>

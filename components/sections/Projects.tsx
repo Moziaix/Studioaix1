@@ -5,7 +5,7 @@ import { projects, type Project } from "@/lib/content";
 const tones: Record<Project["tone"], { box: string; dot: string }> = {
   night: { box: "bg-night text-white", dot: "text-yellow" },
   mist: { box: "bg-mist text-night", dot: "text-sun" },
-  blue: { box: "bg-blue text-white", dot: "text-yellow" },
+  blue: { box: "bg-white text-blue", dot: "text-sun" },
 };
 
 export function Projects() {
@@ -25,7 +25,7 @@ export function Projects() {
           return (
             <Link key={i} href={project.href} className="group flex flex-col gap-4">
               <div className={`flex aspect-[4/3] items-end p-6 ${tone.box}`}>
-                <span className="text-[64px] font-bold leading-none tracking-[-0.03em]">
+                <span className="font-logo text-[64px] font-bold leading-none tracking-[-0.03em]">
                   {String(i + 1).padStart(2, "0")}
                   <span className={tone.dot}>.</span>
                 </span>
