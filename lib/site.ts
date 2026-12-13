@@ -12,11 +12,11 @@ export const site = {
 
 // Angaben für Impressum und Datenschutz. Platzhalter in [eckigen Klammern] ersetzen.
 export const legal = {
-  owner: "[Vor- und Nachname]",
+  owner: "Moritz Aigner",
   street: "[Straße Hausnummer]",
   city: "[PLZ Ort]",
   country: "Österreich",
-  legalForm: "[z. B. Einzelunternehmen]",
+  legalForm: "Einzelunternehmen",
   business: "[Unternehmensgegenstand, z. B. Webdesign und Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik]",
   uid: "[ATU12345678 oder: nicht vorhanden]",
   chamber: "[z. B. Wirtschaftskammer Steiermark, Fachgruppe UBIT]",
