@@ -25,9 +25,18 @@ export const legal = {
   lastUpdated: "Dezember 2026",
 };
 
+// Ziel des Buttons "Meine Website analysieren".
+// Später auf das eigene Analyse-System umstellen (z. B. "https://analyse.studioaix.at").
+export const analyzeHref = "/analyse";
+
+// Bereiche ein- oder ausblenden. Projekte auf true setzen, sobald es welche gibt.
+export const features = {
+  projects: false,
+};
+
 export const nav = [
   { label: "Leistungen", href: "/#leistungen" },
-  { label: "Projekte", href: "/#projekte" },
+  ...(features.projects ? [{ label: "Projekte", href: "/#projekte" }] : []),
   { label: "Journal", href: "/#journal" },
   { label: "Über", href: "/#ueber" },
   { label: "Kontakt", href: "/#kontakt" },

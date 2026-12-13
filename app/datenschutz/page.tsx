@@ -31,7 +31,7 @@ export default function Datenschutz() {
         <li>Keine Cookies.</li>
         <li>Kein Tracking, keine Analyse-Tools, keine Werbung.</li>
         <li>Schriften werden von dieser Website selbst geladen, nicht von Google.</li>
-        <li>Daten fallen nur beim technischen Betrieb (Hosting) und bei deiner E-Mail an.</li>
+        <li>Daten fallen nur beim technischen Betrieb (Hosting) und an, wenn du mir schreibst.</li>
       </ul>
 
       <h2>Hosting</h2>
@@ -54,9 +54,23 @@ export default function Datenschutz() {
         .
       </p>
 
+      <h2>Kontaktformular</h2>
+      <p>
+        Wenn du das Kontaktformular nutzt, werden dein Name, deine E-Mail-Adresse, deine Nachricht und
+        gegebenenfalls die Adresse deiner Website an mich weitergeleitet. Für den Versand nutze ich den E-Mail-Dienst Resend
+        (Plus Five Five, Inc., USA). Resend verarbeitet die Daten nur, um die Nachricht
+        zuzustellen. Mit Resend besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO), und
+        Resend ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Mehr dazu
+        in der{" "}
+        <a href="https://resend.com/legal/privacy-policy" rel="noopener noreferrer">
+          Datenschutzerklärung von Resend
+        </a>
+        . Die weitere Verarbeitung erfolgt wie bei einer E-Mail, siehe unten.
+      </p>
+
       <h2>Kontakt per E-Mail</h2>
       <p>
-        Wenn du mir eine E-Mail schreibst, verarbeite ich deine Angaben (Name, E-Mail-Adresse,
+        Wenn du mir eine E-Mail oder eine Nachricht über das Formular schickst, verarbeite ich deine Angaben (Name, E-Mail-Adresse,
         Inhalt der Nachricht), um deine Anfrage zu beantworten. Rechtsgrundlage ist die Anbahnung
         oder Erfüllung eines Vertrags (Art. 6 Abs. 1 lit. b DSGVO) oder mein berechtigtes
         Interesse, Anfragen zu beantworten (Art. 6 Abs. 1 lit. f DSGVO). Die Daten werden gelöscht,

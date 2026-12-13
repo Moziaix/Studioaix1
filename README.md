@@ -24,12 +24,31 @@ Die Domain für Canonical-URL, Sitemap und Open Graph steht in `NEXT_PUBLIC_SITE
 
 | Pfad | Inhalt |
 |---|---|
-| `lib/site.ts` | Name, Beschreibung, E-Mail, Navigation |
+| `lib/site.ts` | Name, Beschreibung, E-Mail, Navigation, Impressum-Angaben, Bereiche ein/aus (`features.projects`) |
 | `lib/content.ts` | Texte der Startseite: Leistungen, Projekte, Arbeitsweise, Journal |
 | `components/sections/` | Ein Abschnitt pro Datei (Hero, Leistungen, Projekte, …) |
 | `components/Section.tsx` | Gemeinsamer Rahmen aller Abschnitte |
 | `app/` | Seiten, SEO (`sitemap.ts`, `robots.ts`), Favicon, Open-Graph-Bild |
 | `public/logo/` | Logo-Dateien als SVG |
+
+## Kontaktformular
+
+Das Formular (`components/ContactForm.tsx`) schickt Nachrichten über eine Server Action
+(`app/actions/contact.ts`) mit [Resend](https://resend.com) an die Kontakt-E-Mail.
+
+1. Bei Resend mit der Kontakt-E-Mail registrieren und unter *API Keys* einen Schlüssel erstellen.
+2. In Vercel unter *Settings → Environment Variables* `RESEND_API_KEY` eintragen und neu deployen.
+3. Optional später: Domain `studioaix.at` in Resend verifizieren und `CONTACT_FROM`
+   (z. B. `Studioaix <kontakt@studioaix.at>`) setzen. Ohne eigene Domain sendet Resend von
+   `onboarding@resend.dev`, das geht nur an die E-Mail des Resend-Kontos.
+
+Lokal: `.env.local` mit `RESEND_API_KEY=…` anlegen.
+
+## Button „Meine Website analysieren“
+
+Der Button im Hero zeigt auf `analyzeHref` in `lib/site.ts` (derzeit `/analyse`, eine Seite mit
+Formular für die Website-Adresse). Sobald das eigene Analyse-System fertig ist, nur diesen Wert
+ändern.
 
 ## Animationen später (Framer Motion)
 

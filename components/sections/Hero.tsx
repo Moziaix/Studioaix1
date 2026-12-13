@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "../Button";
+import { analyzeHref, features } from "@/lib/site";
 
 export function Hero() {
   return (
@@ -14,9 +15,14 @@ export function Hero() {
       </p>
       <div className="mt-12 flex flex-wrap items-center gap-6">
         <Button href="/#kontakt">Erstgespräch anfragen</Button>
-        <Link href="/#projekte" className="text-base underline underline-offset-4">
-          Projekte ansehen
-        </Link>
+        <Button href={analyzeHref} variant="outline">
+          Meine Website analysieren
+        </Button>
+        {features.projects && (
+          <Link href="/#projekte" className="text-base underline underline-offset-4">
+            Projekte ansehen
+          </Link>
+        )}
       </div>
     </section>
   );
