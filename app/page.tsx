@@ -1,5 +1,6 @@
 import { Hero } from "@/components/sections/Hero";
 import { Contact } from "@/components/sections/Contact";
+import { DotField } from "@/components/sections/DotField";
 import { site } from "@/lib/site";
 
 // Strukturierte Daten für Google
@@ -22,6 +23,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Hero />
+      <DotField />
       <Contact />
     </>
   );

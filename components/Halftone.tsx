@@ -5,6 +5,11 @@ import { useEffect, useRef, type ReactNode } from "react";
 type HalftoneProps = {
   children: ReactNode;
   className?: string;
+  /**
+   * "out" = löst sich beim Runterscrollen in Punkte auf (Startbereich),
+   * "in" = kommt als grobe Punkte ins Bild und wird beim Scrollen wieder klare Schrift
+   */
+  mode?: "out" | "in";
 };
 
 /** Zellgröße in CSS-Pixeln am Anfang und am Ende des Effekts */
@@ -18,7 +23,7 @@ const CELL_END = 30;
  * Fortschritt = wie weit der Abschnitt [data-hero] schon aus dem Bild gescrollt ist.
  * Bei "Bewegung reduzieren" bleibt der normale Text stehen.
  */
-export function Halftone({ children, className = "" }: HalftoneProps) {
+export function Halftone({ children, className = "", mode = "out" }: HalftoneProps) {
   const wrap = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -79,8 +84,16 @@ export function Halftone({ children, className = "" }: HalftoneProps) {
 
     const draw = () => {
       frame = 0;
-      const rect = hero.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, -rect.top / (rect.height * 0.8)));
+      let p: number;
+      if (mode === "out") {
+        const rect = hero.getBoundingClientRect();
+        p = Math.min(1, Math.max(0, -rect.top / (rect.height * 0.8)));
+      } else {
+        // unten im Bild = grob, ab einem Drittel von oben = klar
+        const vh = window.innerHeight;
+        const top = wrapEl.getBoundingClientRect().top;
+        p = Math.min(1, Math.max(0, (top - vh * 0.3) / (vh * 0.6)));
+      }
       if (Math.abs(p - lastP) < 0.002) return;
       lastP = p;
 
@@ -88,7 +101,7 @@ export function Halftone({ children, className = "" }: HalftoneProps) {
       contentEl.style.opacity = active ? "0" : "";
       out.style.visibility = active ? "visible" : "hidden";
       ctx.clearRect(0, 0, width, height);
-      if (!active || p >= 1) return;
+      if (!active || (mode === "out" && p >= 1)) return;
 
       const cell = CELL_START + (CELL_END - CELL_START) * p * p;
       const cols = Math.ceil(width / cell);
@@ -100,8 +113,8 @@ export function Halftone({ children, className = "" }: HalftoneProps) {
       tctx.drawImage(source, 0, 0, cols * cell, rows * cell, 0, 0, cols, rows);
       const data = tctx.getImageData(0, 0, cols, rows).data;
 
-      // zum Ende hin werden die Punkte kleiner und verschwinden
-      const shrink = 1 - Math.max(0, (p - 0.55) / 0.45);
+      // "out": zum Ende hin werden die Punkte etwas kleiner und blenden in die Punktefläche über
+      const shrink = mode === "out" ? 1 - 0.5 * Math.max(0, (p - 0.55) / 0.45) : 1;
       const paths = new Map<string, Path2D>();
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
@@ -148,7 +161,7 @@ export function Halftone({ children, className = "" }: HalftoneProps) {
       window.removeEventListener("resize", resize);
       contentEl.style.opacity = "";
     };
-  }, []);
+  }, [mode]);
 
   return (
     <div ref={wrap} className={`relative ${className}`}>
