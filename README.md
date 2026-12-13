@@ -80,3 +80,17 @@ Vercel erkennt Next.js automatisch, es ist keine eigene Konfiguration nötig.
 1. Ordner `app/_vorlage/` kopieren, z. B. nach `app/mein-projekt/` (ohne `_`, sonst ist es keine Route).
 2. Titel, Notiz und Text in `page.tsx` ersetzen. Fotos nach `public/bilder/` legen; die Klasse `photo` gibt den weißen Rand mit Bildunterschrift.
 3. Optional in `lib/site.ts` unter `nav` verlinken und `features.nav` auf `true` setzen.
+
+### Privater Bereich (/privat)
+
+Langes Drücken (0,8 s) auf den gelben Punkt im Logo oben öffnet `/privat/login`. Nach dem Login landet man auf `/privat`.
+
+In Vercel unter Settings → Environment Variables setzen (für Production und Preview):
+
+| Variable | Inhalt |
+| --- | --- |
+| `PRIVATE_USER` | Benutzername |
+| `PRIVATE_PASSWORD` | Passwort |
+| `PRIVATE_SECRET` | Zufallswert, mind. 32 Zeichen (z. B. `openssl rand -hex 32`) |
+
+Danach neu deployen. Ohne diese Variablen zeigt der Login „noch nicht eingerichtet“. Neue geschützte Seiten unter `app/privat/` rufen am Anfang `await requireSession()` aus `lib/auth.ts` auf.
