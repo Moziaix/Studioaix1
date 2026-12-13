@@ -12,6 +12,8 @@ type ZoomSceneProps = {
 /** Größe der Rasterpunkte auf dem Bildschirm (CSS-Pixel): ganz am Anfang/Ende und bei maximalem Zoom */
 const CELL_MIN = 3;
 const CELL_MAX = 64;
+/** Nachgleiten: Zeitkonstante in ms (größer = weicher, aber träger) */
+const SMOOTH_MS = 110;
 
 /** Pixel gehört zum gelben Punkt (gleiche Farbe, kaum transparent) – nicht zu Nachbarbuchstaben */
 const isDot = (px: Uint8ClampedArray, k: number, [r, g, b]: number[]) =>
@@ -56,6 +58,10 @@ export function ZoomScene({ start, end }: ZoomSceneProps) {
     let h = 0;
     let frame = 0;
     let lastT = -1;
+    let smooth = -1; // geglätteter Fortschritt, gleitet dem Scrollen weich nach
+    let lastTime = 0;
+    let visible = true;
+    const loadedAt = performance.now();
 
     const paint = (i: number) => {
       const src = sources[i];
@@ -121,6 +127,8 @@ export function ZoomScene({ start, end }: ZoomSceneProps) {
 
     const size = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Handy: Adressleiste löst resize aus, die Bühne (svh) bleibt gleich → nichts tun
+      if (w === stageEl.clientWidth && h === stageEl.clientHeight && out.width === Math.ceil(w * dpr)) return;
       w = stageEl.clientWidth;
       h = stageEl.clientHeight;
       out.width = Math.ceil(w * dpr);
@@ -135,21 +143,33 @@ export function ZoomScene({ start, end }: ZoomSceneProps) {
       out.style.visibility = which === -1 ? "visible" : "hidden";
     };
 
-    const draw = () => {
+    const draw = (now: number) => {
       frame = 0;
       const rect = sceneEl.getBoundingClientRect();
       const travel = rect.height - window.innerHeight;
-      const t = Math.min(1, Math.max(0, -rect.top / Math.max(travel, 1)));
-      if (Math.abs(t - lastT) < 0.0008) return;
-      lastT = t;
+      const target = Math.min(1, Math.max(0, -rect.top / Math.max(travel, 1)));
 
-      if (reduce) return show(t < 0.5 ? 0 : 1);
+      if (reduce) return show(target < 0.5 ? 0 : 1);
+
+      // weiches Nachgleiten (zeitbasiert, gleich schnell bei 60 und 120 Hz)
+      const dt = Math.min(64, lastTime ? now - lastTime : 16);
+      lastTime = now;
+      if (smooth < 0 || !visible) smooth = target;
+      else smooth += (target - smooth) * (1 - Math.exp(-dt / SMOOTH_MS));
+      if (Math.abs(target - smooth) < 0.0004) smooth = target;
+      else frame = requestAnimationFrame(draw); // weitergleiten, bis das Ziel erreicht ist
+      if (smooth === target) lastTime = 0;
+
+      const t = smooth;
+      if (Math.abs(t - lastT) < 0.0002) return;
+      lastT = t;
 
       // Phase: 0 → 0.5 hinein in „aix.“, 0.5 → 1 heraus aus „Schreib mir.“
       const i = t < 0.5 ? 0 : 1;
       const u = i === 0 ? t / 0.5 : (1 - t) / 0.5; // 0 = klar, 1 = maximal gezoomt
       if (u < 0.02) {
-        if (i === 0) sources[0].painted = false; // nach Lade-Animation neu erfassen
+        // kurz nach dem Laden läuft noch die Einblend-Animation → später neu erfassen
+        if (i === 0 && performance.now() - loadedAt < 2500) sources[0].painted = false;
         return show(i);
       }
       const src = sources[i];
@@ -213,17 +233,32 @@ export function ZoomScene({ start, end }: ZoomSceneProps) {
       request();
     };
 
+    // nur arbeiten, solange die Szene im Bild ist
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) request();
+    });
+    io.observe(sceneEl);
+    const onScroll = () => visible && request();
+
     let cancelled = false;
+    let idle = 0;
     document.fonts.ready.then(() => {
       if (cancelled) return;
       resize();
-      window.addEventListener("scroll", request, { passive: true });
+      window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", resize);
+      // Quellbilder vorbereiten, wenn der Browser Zeit hat (kein Ruckler beim ersten Zoom)
+      idle = window.setTimeout(() => {
+        sources.forEach((s, i) => !s.painted && paint(i));
+      }, 2600);
     });
     return () => {
       cancelled = true;
+      clearTimeout(idle);
+      io.disconnect();
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", request);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", resize);
     };
   }, []);
