@@ -34,9 +34,18 @@ export const projects: Project[] = [
 ];
 
 export const steps = [
-  { title: "Zuhören", text: "Was brauchst du wirklich?" },
-  { title: "Gestalten", text: "Klar, ruhig, auf den Punkt." },
-  { title: "Bauen", text: "Schnell, sauber, gut auffindbar." },
+  {
+    title: "Zuhören",
+    text: "Wir lernen dich und dein Business kennen. Was macht dich aus, was brauchst du wirklich?",
+  },
+  {
+    title: "Gestalten",
+    text: "Mit Ideen statt Vorlagen. Es entsteht ein Auftritt, der nach dir aussieht.",
+  },
+  {
+    title: "Bauen",
+    text: "Schnell, sauber und gut auffindbar. Und auch danach sind wir für dich da.",
+  },
 ];
 
 // Platzhalter, bis das Journal live ist
