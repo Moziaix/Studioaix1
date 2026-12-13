@@ -13,7 +13,7 @@ export function Journal() {
           </Link>
         }
       />
-      <ul className="border-t border-night">
+      <ul className="border-t border-white">
         {posts.map((post) => (
           <li key={post.title} className="border-b border-ice">
             <Link

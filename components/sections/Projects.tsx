@@ -5,7 +5,7 @@ import { projects, type Project } from "@/lib/content";
 const tones: Record<Project["tone"], { box: string; dot: string }> = {
   night: { box: "bg-night text-white", dot: "text-yellow" },
   mist: { box: "bg-mist text-night", dot: "text-sun" },
-  blue: { box: "bg-blue text-white", dot: "text-yellow" },
+  blue: { box: "bg-white text-blue", dot: "text-sun" },
 };
 
 export function Projects() {

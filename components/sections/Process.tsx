@@ -2,7 +2,7 @@ import { steps } from "@/lib/content";
 
 export function Process() {
   return (
-    <section id="ueber" className="scroll-mt-24 bg-blue text-white">
+    <section id="ueber" className="scroll-mt-24 border-t border-ice">
       <div className="container-page py-32">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-end">
           <h2 className="max-w-[16ch] text-[clamp(40px,5vw,64px)] font-semibold leading-[1.05] tracking-[-0.03em]">

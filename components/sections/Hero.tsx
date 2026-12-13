@@ -8,7 +8,7 @@ export function Hero() {
       <h1 className="text-[clamp(48px,7vw,96px)] font-semibold leading-[1.02] tracking-[-0.03em]">
         Einfach gestaltet.
         <br />
-        Klug gebaut<span className="text-sun">.</span>
+        Klug gebaut<span className="text-yellow">.</span>
       </h1>
       <p className="mt-8 max-w-[40ch] text-xl text-body">
         Wir bauen klare, schnelle Websites für kleine Unternehmen. Schön, auffindbar und ohne
