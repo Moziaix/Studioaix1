@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo_Narrow, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { ScrollEffects } from "@/components/ScrollEffects";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="de" className={`${instrument.variable} ${archivoNarrow.variable} ${plexMono.variable}`}>
       <body>
+        <ScrollEffects />
         <Header />
         <main>{children}</main>
         <Footer />
