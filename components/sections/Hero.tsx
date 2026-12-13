@@ -1,6 +1,4 @@
-import Image from "next/image";
 import Link from "next/link";
-import heroImage from "@/public/images/hero-surfer.jpg";
 import { Button } from "../Button";
 import { Reveal } from "../Reveal";
 import { analyzeHref, features } from "@/lib/site";
@@ -10,34 +8,8 @@ export function Hero() {
     <section
       id="top"
       data-hero
-      className="relative isolate flex min-h-[88svh] items-start overflow-hidden"
+      className="flex min-h-[75svh] items-start"
     >
-      {/* Titelbild in Blau getönt (Duotone), die Sonne als gelber Punkt */}
-      <div
-        data-hero-media
-        className="absolute inset-0 -z-20 will-change-transform"
-      >
-        <Image
-          src={heroImage}
-          alt="Zwei Surfer gehen bei Sonnenuntergang am Strand entlang"
-          fill
-          priority
-          placeholder="blur"
-          sizes="100vw"
-          className="object-cover object-[50%_62%]"
-        />
-      </div>
-      {/* Verlauf nach oben, damit die Überschrift gut lesbar bleibt */}
-      {/* Weicher Übergang am unteren Rand in den nächsten Abschnitt */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-t from-blue to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-b from-blue via-blue/50 to-transparent md:bg-gradient-to-r md:from-blue/95 md:via-blue/40"
-      />
-
       <div data-hero-text className="container-page pb-32 pt-24 md:pt-32">
         <Reveal trigger="load">
           <h1 className="text-[clamp(48px,7vw,96px)] font-semibold leading-[1.02] tracking-[-0.03em]">
