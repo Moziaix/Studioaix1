@@ -18,13 +18,9 @@ export function Hero() {
         </Reveal>
 
         <Reveal trigger="load" delay={0.25} className="mt-16 max-w-[34ch] md:ml-[45%] md:mt-24">
-          <h1 className="font-sans text-xl leading-[1.6] tracking-normal md:text-[22px]">
-            Ein Ort für Ideen und Projekte. Manche werden Bilder, manche bewegen sich, manche kann
-            man anklicken.
+          <h1 lang="en" className="font-sans text-xl leading-[1.6] tracking-normal md:text-[22px]">
+            Build your brand identity<span className="text-sun">.</span>
           </h1>
-          <p className="mt-8 text-pencil">
-            Die Seite ist gerade im Aufbau und wächst nach und nach.
-          </p>
         </Reveal>
       </div>
     </section>
